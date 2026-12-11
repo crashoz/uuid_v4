@@ -164,4 +164,28 @@ static void UUIDCompare(benchmark::State& state) {
 }
 BENCHMARK(UUIDCompare);
 
+static void UUIDCopyAssign(benchmark::State& state) {
+  UUIDv4::UUIDGenerator<GENERATOR> uuidGenerator;
+  UUIDv4::UUID uuid = uuidGenerator.getUUID();
+  UUIDv4::UUID uuid1 = uuidGenerator.getUUID();
+  for (auto _ : state) {
+    LOOP_START
+    benchmark::DoNotOptimize(uuid = uuid1);
+    LOOP_END
+  }
+}
+BENCHMARK(UUIDCopyAssign);
+
+static void UUIDCopyConstruct(benchmark::State& state) {
+  UUIDv4::UUIDGenerator<GENERATOR> uuidGenerator;
+  UUIDv4::UUID uuid = uuidGenerator.getUUID();
+  for (auto _ : state) {
+    LOOP_START
+    UUIDv4::UUID uuid1(uuid);
+    benchmark::DoNotOptimize(uuid1);
+    LOOP_END
+  }
+}
+BENCHMARK(UUIDCopyConstruct);
+
 BENCHMARK_MAIN();

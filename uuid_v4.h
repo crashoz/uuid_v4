@@ -106,11 +106,6 @@ class UUID {
     UUID()
     {}
 
-    UUID(const UUID &other) {
-      __m128i x = _mm_load_si128((__m128i*)other.data);
-      _mm_store_si128((__m128i*)data, x);
-    }
-
     /* Builds a 128-bits UUID */
     UUID(__m128i uuid) {
       _mm_store_si128((__m128i*)data, uuid);
@@ -143,15 +138,6 @@ class UUID {
 
     void fromStr(const char* raw) {
       _mm_store_si128((__m128i*)data, stom128i(raw));
-    }
-
-    UUID& operator=(const UUID &other) {
-      if (&other == this) {
-        return *this;
-      }
-      __m128i x = _mm_load_si128((__m128i*)other.data);
-      _mm_store_si128((__m128i*)data, x);
-      return *this;
     }
 
     friend bool operator==(const UUID &lhs, const UUID &rhs) {

@@ -93,4 +93,10 @@ namespace {
 
     ASSERT_TRUE(uuid.hash() == uuid2.hash());
   }
+
+  static_assert(std::is_move_constructible<UUIDv4::UUID>());
+  static_assert(std::is_nothrow_move_constructible<UUIDv4::UUID>());
+  static_assert(std::is_copy_constructible<UUIDv4::UUID>());
+  static_assert(std::is_nothrow_copy_constructible<UUIDv4::UUID>());
+  static_assert(std::is_trivially_copyable<UUIDv4::UUID>());
 }
